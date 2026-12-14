@@ -11,27 +11,52 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { projects, type Project } from "../data/projects";
+import { photoUrl, projectPhotos } from "../data/images";
 
 const RADIUS = 4.2;
 
-/** Draws an abstract poster for a project onto a canvas texture. */
-function makeTexture(p: Project, i: number) {
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 640;
+/**
+ * Draws a project poster onto a canvas: the cover photo (once loaded) under a
+ * palette-tinted gradient, or generative shapes as an instant placeholder.
+ */
+function drawPoster(c: HTMLCanvasElement, p: Project, i: number, photo?: HTMLImageElement) {
   const g = c.getContext("2d")!;
   const grd = g.createLinearGradient(0, 0, 1024, 640);
   grd.addColorStop(0, p.palette[0]); grd.addColorStop(1, p.palette[1]);
-  g.fillStyle = grd; g.fillRect(0, 0, 1024, 640);
-  // generative shapes seeded by index
+  g.globalAlpha = 1; g.fillStyle = grd; g.fillRect(0, 0, 1024, 640);
+  if (photo) {
+    // "object-fit: cover" crop of the photo into the 1024×640 poster
+    const s = Math.max(1024 / photo.width, 640 / photo.height);
+    const w = photo.width * s, h = photo.height * s;
+    g.drawImage(photo, (1024 - w) / 2, (640 - h) / 2, w, h);
+    const shade = g.createLinearGradient(0, 0, 0, 640);
+    shade.addColorStop(0, "rgba(0,0,0,.35)"); shade.addColorStop(0.45, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0,.7)");
+    g.fillStyle = shade; g.fillRect(0, 0, 1024, 640);
+  } else drawShapes(g, p, i);
+  g.globalAlpha = 1; g.fillStyle = photo ? "#ffffff" : p.palette[2];
+  g.font = "700 96px 'Inter Tight', sans-serif"; g.fillText(p.title, 56, 560);
+  g.font = "500 28px 'JetBrains Mono', monospace"; g.fillText(`${p.type.toUpperCase()} — ${p.year}`, 60, 90);
+}
+
+/** Generative placeholder shapes, seeded by index. */
+function drawShapes(g: CanvasRenderingContext2D, p: Project, i: number) {
   for (let k = 0; k < 14; k++) {
     const r = ((k * 97 + i * 53) % 260) + 30;
     g.globalAlpha = 0.12 + (k % 4) * 0.05;
     g.fillStyle = k % 3 ? p.palette[2] : p.palette[1];
     g.beginPath(); g.arc(((k * 173 + i * 89) % 1100) - 40, ((k * 131 + i * 37) % 700) - 30, r, 0, Math.PI * 2); g.fill();
   }
-  g.globalAlpha = 1; g.fillStyle = p.palette[2];
-  g.font = "700 96px 'Inter Tight', sans-serif"; g.fillText(p.title, 56, 560);
-  g.font = "500 28px 'JetBrains Mono', monospace"; g.fillText(`${p.type.toUpperCase()} — ${p.year}`, 60, 90);
+}
+
+/** Canvas texture for a card: placeholder now, cover photo as soon as it loads. */
+function makeTexture(p: Project, i: number) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 640;
+  drawPoster(c, p, i);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const img = new Image();
+  img.crossOrigin = "anonymous"; // Unsplash sends CORS headers, so the canvas stays untainted
+  img.onload = () => { drawPoster(c, p, i, img); t.needsUpdate = true; };
+  img.src = photoUrl(projectPhotos[p.slug], 1024, 640);
   return t;
 }
 

@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import { Page } from "../App";
 import { Fade, Lines } from "../components/Reveal";
+import { photoUrl, portrait } from "../data/images";
 
 const jobs = [["2024 — now", "Independent", "Creative developer & technical director for studios in Berlin, London and Dhaka."], ["2021 — 2024", "Lumen Studio", "Lead creative developer. Shipped 30+ WebGL campaigns for global brands."], ["2019 — 2021", "Northwind Labs", "Front-end engineer building design systems and interactive data stories."], ["2017 — 2019", "Freelance", "Websites and motion for startups, NGOs and musicians."]];
 const skills: [string, number][] = [["Three.js / WebGL / GLSL", 95], ["React / Next.js / TypeScript", 92], ["GSAP / Framer Motion", 94], ["Node.js / APIs", 80], ["TouchDesigner / installations", 75], ["Figma / design systems", 85]];
@@ -19,7 +20,7 @@ export default function About() {
           <Fade><p className="lead">A creative developer from Dhaka working with studios and brands worldwide. I care about the last 10% — the easing curve, the 16 ms frame budget, the moment a visitor smiles.</p></Fade>
           <Fade><p>Over eight years I've built award-winning websites, real-time installations and design systems. I love teaching too: I run free WebGL workshops for students in Bangladesh every winter.</p></Fade>
         </div>
-        <Fade className="portrait"><div aria-hidden><span>AR</span></div></Fade>
+        <Fade className="portrait"><div><img src={photoUrl(portrait, 720, 960)} srcSet={`${photoUrl(portrait, 480, 640)} 480w, ${photoUrl(portrait, 720, 960)} 720w, ${photoUrl(portrait, 1080, 1440)} 1080w`} sizes="(max-width: 720px) 100vw, 40vw" alt={portrait.alt} loading="lazy" decoding="async" /></div></Fade>
       </section>
       <section className="sec">
         <p className="mono">[ EXPERIENCE ]</p>

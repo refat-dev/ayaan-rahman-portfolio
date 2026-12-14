@@ -6,6 +6,7 @@ import { lazy, Suspense, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects, type Project } from "../data/projects";
+import { photoBg, projectPhotos } from "../data/images";
 const Gallery = lazy(() => import("../three/Gallery"));
 
 const webgl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
@@ -24,7 +25,7 @@ export default function Stage() {
           <Gallery onOpen={(x) => nav(`/work/${x.slug}`)} onHover={setHover} onActive={setActive} />
         </Suspense>
       ) : (
-        <div className="stage-fallback">{projects.map((x) => <Link key={x.slug} to={`/work/${x.slug}`} style={{ background: `linear-gradient(135deg, ${x.palette[0]}, ${x.palette[1]})` }}><b>{x.title}</b><span className="mono">{x.type} — {x.year}</span></Link>)}</div>
+        <div className="stage-fallback">{projects.map((x) => <Link key={x.slug} to={`/work/${x.slug}`} style={{ background: photoBg(projectPhotos[x.slug], 600, x.palette, 400) }}><b>{x.title}</b><span className="mono">{x.type} — {x.year}</span></Link>)}</div>
       )}
       <div className="stage-meta mono" aria-live="polite">
         <AnimatePresence mode="wait">

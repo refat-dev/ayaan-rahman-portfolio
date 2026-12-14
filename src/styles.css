@@ -93,7 +93,7 @@ p { margin: 0 0 1em; }
 
 /* Case study */
 .case-hero { height: 80vh; overflow: hidden; margin: 0 24px; border-radius: 10px; }
-.case-art { height: 100%; position: relative; } .case-art span { position: absolute; aspect-ratio: 1; border-radius: 50%; opacity: .35; }
+.case-art { height: 100%; position: relative; overflow: hidden; } .case-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .case-body { display: grid; grid-template-columns: 260px 1fr; gap: 60px; } .case-body h2 { font-size: 2.2rem; margin: 0 0 16px; } .case-body p { color: #c9c6be; font-size: 1.15rem; margin-bottom: 56px; max-width: 720px; }
 .case-meta { position: sticky; top: 100px; align-self: start; } .case-meta b { font: 600 15px "Inter Tight"; text-transform: none; }
 .results { padding: 0; list-style: none; } .results li { font-size: 1.4rem; font-weight: 600; padding: 14px 0; border-bottom: 1px solid var(--line); } .results li::before { content: "↗ "; color: var(--lime); }
@@ -102,7 +102,7 @@ p { margin: 0 0 1em; }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: end; } .about-grid p:not(.lead) { color: var(--dim); max-width: 640px; }
-.portrait div { aspect-ratio: 3/4; border-radius: 10px; background: conic-gradient(from 200deg, #1a1a1d, var(--lime), #1a1a1d); display: grid; place-items: center; } .portrait span { font-size: 8rem; font-weight: 800; color: #0b0b0c; }
+.portrait div { aspect-ratio: 3/4; border-radius: 10px; background: conic-gradient(from 200deg, #1a1a1d, var(--lime), #1a1a1d); overflow: hidden; } .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.05); }
 .timeline { list-style: none; padding: 0 0 0 30px; margin: 30px 0 0; position: relative; } .tl-line { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--lime); transform-origin: top; }
 .timeline li { padding: 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 180px 240px 1fr; gap: 20px; align-items: baseline; } .timeline h3 { font-size: 1.5rem; } .timeline p { color: var(--dim); margin: 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
@@ -127,3 +127,9 @@ fieldset { border: 0; padding: 0; margin: 0; } legend { font: 12px "JetBrains Mo
 
 html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Photography (Unsplash, see src/data/images.ts) */
+.thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.grid-view a:hover .thumb-img { transform: scale(1.06); }
+.next { color: #fff; }
+.stage-fallback a { color: #fff; }

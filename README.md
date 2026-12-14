@@ -48,3 +48,17 @@ npm run build    # type-check + build → dist/
 npm start        # Express on PORT (default 4005) serves dist/ + /api/contact
 ```
 Messages are stored in `DATA_FILE` (JSON). Swap in an email provider inside `server/index.js` if you prefer.
+
+## Photography
+
+All photos are free images from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license) and served from the Unsplash CDN in WebP/AVIF with responsive `srcset` and lazy loading. They are listed in `src/data/images.ts`; replace the ids there to use your own photos.
+
+| Image | Photographer (Unsplash) | File |
+|---|---|---|
+| Aerial view of dark blue ocean with white surf | [@unstable_affliction](https://unsplash.com/@unstable_affliction) | [image](https://images.unsplash.com/photo-1565733293285-77aa342b22dd) |
+| Silhouettes of people watching a glowing light installation | [@stelath](https://unsplash.com/@stelath) | [image](https://images.unsplash.com/photo-1772550018808-ebbcc271726c) |
+| Tall building covered in plants | [@zachr1992](https://unsplash.com/@zachr1992) | [image](https://images.unsplash.com/photo-1693517596637-8190ac7afc0e) |
+| Smartwatch with a dark textured band | [@sdaoudi](https://unsplash.com/@sdaoudi) | [image](https://images.unsplash.com/photo-1579586337278-3befd40fd17a) |
+| Black vinyl record spinning on a turntable | [@a_ndrecip](https://unsplash.com/@a_ndrecip) | [image](https://images.unsplash.com/photo-1603048588665-791ca8aea617) |
+| The Milky Way glowing blue and purple | [@andyjh07](https://unsplash.com/@andyjh07) | [image](https://images.unsplash.com/photo-1528722828814-77b9b83aafb2) |
+| Portrait of Ayaan Rahman in dappled sunlight | [@al_kaium](https://unsplash.com/@al_kaium) | [image](https://images.unsplash.com/photo-1762709412743-3395ed866302) |

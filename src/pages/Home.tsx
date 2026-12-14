@@ -6,6 +6,7 @@ import { Page } from "../App";
 import Stage from "../components/Stage";
 import { Fade, Lines } from "../components/Reveal";
 import { projects } from "../data/projects";
+import { photoBg, projectPhotos } from "../data/images";
 
 export default function Home() {
   const [preview, setPreview] = useState<number | null>(null);
@@ -37,7 +38,7 @@ export default function Home() {
         {/* Floating preview that follows the cursor */}
         {preview !== null && (
           <motion.div className="wl-preview" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1, x: pos.current.x + 24, y: pos.current.y - 110 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            style={{ background: `linear-gradient(135deg, ${projects[preview].palette[0]}, ${projects[preview].palette[1]})` }} aria-hidden>
+            style={{ background: photoBg(projectPhotos[projects[preview].slug], 560, projects[preview].palette, 380) }} aria-hidden>
             <span>{projects[preview].title}</span>
           </motion.div>
         )}

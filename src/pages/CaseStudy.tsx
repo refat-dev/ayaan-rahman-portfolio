@@ -6,6 +6,7 @@ import { Page } from "../App";
 import { Fade, Lines } from "../components/Reveal";
 import { bySlug, projects } from "../data/projects";
 import NotFound from "./NotFound";
+import { photoBg, photoUrl, projectPhotos } from "../data/images";
 
 export default function CaseStudy() {
   const { slug = "" } = useParams();
@@ -25,7 +26,7 @@ export default function CaseStudy() {
       </section>
       <div ref={hero} className="case-hero">
         <motion.div style={{ y, scale, background: `linear-gradient(135deg, ${p.palette[0]}, ${p.palette[1]})` }} className="case-art">
-          {[0, 1, 2, 3].map((k) => <span key={k} style={{ background: p.palette[2], left: `${15 + k * 20}%`, top: `${20 + (k % 2) * 35}%`, width: `${18 - k * 2}vw` }} />)}
+          <img className="case-img" src={photoUrl(projectPhotos[p.slug], 1600, 900)} srcSet={`${photoUrl(projectPhotos[p.slug], 800, 450)} 800w, ${photoUrl(projectPhotos[p.slug], 1600, 900)} 1600w, ${photoUrl(projectPhotos[p.slug], 2400, 1350)} 2400w`} sizes="100vw" alt={projectPhotos[p.slug].alt} decoding="async" />
         </motion.div>
       </div>
       <section className="sec case-body">
@@ -38,7 +39,7 @@ export default function CaseStudy() {
           <Fade><h2>Results</h2><ul className="results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul></Fade>
         </div>
       </section>
-      <Link to={`/work/${next.slug}`} className="next" data-cursor="Next" style={{ background: `linear-gradient(135deg, ${next.palette[0]}, ${next.palette[1]})` }}>
+      <Link to={`/work/${next.slug}`} className="next" data-cursor="Next" style={{ background: photoBg(projectPhotos[next.slug], 1600, next.palette, 900) }}>
         <span className="mono">NEXT PROJECT</span><b>{next.title}</b>
       </Link>
     </Page>

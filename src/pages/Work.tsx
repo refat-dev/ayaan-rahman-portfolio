@@ -5,6 +5,7 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Page } from "../App";
 import { Lines } from "../components/Reveal";
 import { projects } from "../data/projects";
+import { photoUrl, projectPhotos } from "../data/images";
 
 export default function Work() {
   const [view, setView] = useState<"gallery" | "list">("gallery");
@@ -25,7 +26,7 @@ export default function Work() {
               {list.map((p, i) => (
                 <motion.li layout key={p.slug} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.45, delay: i * 0.03 }}>
                   <Link to={`/work/${p.slug}`} data-cursor="View">
-                    {view === "gallery" && <motion.div layoutId={`img-${p.slug}`} className="thumb" style={{ background: `linear-gradient(135deg, ${p.palette[0]}, ${p.palette[1]})` }}><span className="thumb-shape" style={{ background: p.palette[2] }} /></motion.div>}
+                    {view === "gallery" && <motion.div layoutId={`img-${p.slug}`} className="thumb" style={{ background: `linear-gradient(135deg, ${p.palette[0]}, ${p.palette[1]})` }}><img className="thumb-img" src={photoUrl(projectPhotos[p.slug], 800, 600)} srcSet={`${photoUrl(projectPhotos[p.slug], 400, 300)} 400w, ${photoUrl(projectPhotos[p.slug], 800, 600)} 800w, ${photoUrl(projectPhotos[p.slug], 1200, 900)} 1200w`} sizes="(max-width: 720px) 100vw, 33vw" alt={projectPhotos[p.slug].alt} loading="lazy" decoding="async" /></motion.div>}
                     <div className="row-meta"><b>{p.title}</b><span className="mono">{p.type}</span><span className="mono hide-sm">{p.stack.join(" · ")}</span><span className="mono">{p.year}</span></div>
                   </Link>
                 </motion.li>
