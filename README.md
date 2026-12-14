@@ -1,4 +1,21 @@
-# Ayaan Rahman — Creative Developer Portfolio (Website 05)
+# Ayaan Rahman — Creative Developer Portfolio 
+
+> **Live demo:** https://refat-dev.github.io/ayaan-rahman-portfolio/  
+> **Repository:** https://github.com/refat-dev/ayaan-rahman-portfolio
+
+## GitHub Pages deployment
+
+The live demo is a static build published from the `gh-pages` branch:
+
+```bash
+npm install
+npm run build:pages   # static build for https://refat-dev.github.io/ayaan-rahman-portfolio/
+```
+
+`build:pages` builds the site under the `/ayaan-rahman-portfolio/` base path and runs `scripts/gh-pages.mjs`, which prefixes the base path and adds `scripts/gh-shim.js`.
+
+GitHub Pages can't run server code, so on the live demo the shim handles the `/api/*` calls in the browser. Forms, validation and the other flows still work, but the data is saved in your browser's localStorage, and every message says "(Demo mode: saved in your browser.)". To store real submissions on a server, deploy the normal Node build (`npm run build` + `npm start`), as described below.
+
 
 A personal portfolio for a fictional creative developer. Its signature feature is a **WebGL curved-plane gallery**, based on the jordigarreta.com pattern from the Animation Reference Report.
 

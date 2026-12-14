@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Ayaan Rahman — creative developer portfolio. React + TypeScript + React Three Fiber WebGL gallery + Framer Motion, Express contact API.",
+  "description": "Ayaan Rahman \u2014 creative developer portfolio. React + TypeScript + React Three Fiber WebGL gallery + Framer Motion, Express contact API.",
   "scripts": {
     "dev": "concurrently -n api,web -c yellow,cyan \"node --watch server/index.js\" \"vite\"",
     "build": "tsc --noEmit && vite build",
-    "start": "NODE_ENV=production node server/index.js"
+    "start": "NODE_ENV=production node server/index.js",
+    "build:pages": "BASE_PATH=/ayaan-rahman-portfolio vite build && node scripts/gh-pages.mjs dist /ayaan-rahman-portfolio --spa --routes scripts/spa-routes.mjs"
   },
   "dependencies": {
     "@fontsource/inter-tight": "^5.0.0",
