@@ -1,0 +1,33 @@
+{
+  "name": "ayaan-rahman-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ayaan Rahman — creative developer portfolio. React + TypeScript + React Three Fiber WebGL gallery + Framer Motion, Express contact API.",
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"node --watch server/index.js\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "NODE_ENV=production node server/index.js"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@react-three/fiber": "^8.17.10",
+    "express": "^4.21.0",
+    "framer-motion": "^11.11.9",
+    "lenis": "^1.1.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "concurrently": "^9.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}
